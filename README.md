@@ -71,7 +71,7 @@ npx wrangler d1 execute DB --remote --config wrangler.production.toml --file ../
 ## 署名
 
 - **cuisy78** · 项目维护
-- **Claude** · 开发协助
-- **ChatGPT** · 开发协助
+- **[Claude](https://github.com/claude)** · 开发协助
+- **[ChatGPT（Codex）](https://github.com/codex)** · 开发协助
 
 代码按 [MIT 许可证](LICENSE) 提供。
