@@ -1,0 +1,20 @@
+name = "schedule-pwa-api"
+main = "src/index.ts"
+compatibility_date = "2026-11-26"
+workers_dev = false
+preview_urls = false
+
+# 部署前取消注释，换成 Cloudflare Pages 的同一个自定义域名和所在区域。
+# routes = [{ pattern = "example.com/api/*", zone_name = "example.com" }]
+
+[vars]
+GITHUB_REPO = ""
+
+[triggers]
+crons = ["0 19 * * *"]
+
+[[d1_databases]]
+binding = "DB"
+database_name = "schedule-pwa"
+# 全零 ID 只用于本地开发，部署前换成 d1 create 返回的 ID。
+database_id = "00000000-0000-0000-0000-000000000000"

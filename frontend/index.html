@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>日程</title>
+<meta name="description" content="个人日程与每日任务记录">
+<meta name="theme-color" content="#F1F0EB" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0C0C0C" media="(prefers-color-scheme: dark)">
+<meta name="color-scheme" content="light dark">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="日程">
+<link rel="manifest" href="/manifest.json">
+<link rel="icon" href="/icons/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
+<link rel="stylesheet" href="/css/app.css">
+<script type="module" src="/js/app.js"></script>
+</head>
+<body>
+<div class="app">
+  <header class="top mono">
+    <span>日程 / SCHEDULE</span>
+    <button class="sync mono" id="sync" title="立即同步">…</button>
+  </header>
+
+  <main>
+    <section class="screen on" data-screen="today">
+      <div id="t-head"><p class="boot mono">LOADING…</p></div>
+      <div class="filter" id="t-filter"></div>
+      <ul class="rows" id="t-rows"></ul>
+      <p class="hint mono" id="t-hint" hidden>← 左右拖动记录分钟 · 拉满会顿一下 · 继续往右＝超额 →</p>
+    </section>
+
+    <section class="screen" data-screen="history">
+      <div class="h"><h2>历史</h2><span class="mono" id="h-sub"></span></div>
+      <div class="hnav">
+        <button class="mono" data-hweek="-1" aria-label="上一周">‹</button>
+        <input type="date" id="h-date" aria-label="选择日期">
+        <button class="mono" data-hweek="1" aria-label="下一周">›</button>
+      </div>
+      <div class="week" id="h-week"></div>
+      <div id="h-status"></div>
+      <ul class="rows" id="h-rows"></ul>
+    </section>
+
+    <section class="screen" data-screen="cycle">
+      <div class="h"><h2>排班</h2><span class="mono">CYCLE MATRIX</span></div>
+      <div class="cfg mono" id="c-cfg"></div>
+      <div class="mxbar mono" id="c-bar"></div>
+      <div class="mxw"><table class="mx mono" id="c-mx"></table></div>
+      <p class="hint mono">点格子＝分配 / 取消 · 数字＝当天顺序 · 表头/首列/合计固定</p>
+      <div class="ol-h mono" id="c-olh"></div>
+      <ul class="ol" id="c-ol"></ul>
+    </section>
+
+    <section class="screen" data-screen="tpl">
+      <div class="h"><h2>模板</h2><span class="mono" id="p-sub"></span></div>
+      <div class="cats" id="p-cats"></div>
+      <table class="tt" id="p-tt"></table>
+      <button class="new" data-tpl-new>＋ 新建模板</button>
+      <div class="acct" id="p-acct"></div>
+    </section>
+  </main>
+</div>
+
+<nav class="nav" aria-label="主导航"><div class="nav-in">
+  <button class="on" data-go="today"><small class="mono">01</small>今日</button>
+  <button data-go="history"><small class="mono">02</small>历史</button>
+  <button data-go="cycle"><small class="mono">03</small>排班</button>
+  <button data-go="tpl"><small class="mono">04</small>模板</button>
+</div></nav>
+
+<div id="sheet" hidden></div>
+<div class="toast mono" id="toast" role="status" hidden></div>
+<button class="upd mono" id="upd" hidden>新版本已就绪 · 点此刷新</button>
+<div id="auth" hidden></div>
+<noscript><p class="boot">需要启用 JavaScript</p></noscript>
+</body>
+</html>

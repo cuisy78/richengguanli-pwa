@@ -1,0 +1,10 @@
+node_modules/
+dev/.mock-db.json
+.wrangler/
+.dev.vars
+restore.sql
+*.json.gz.enc
+.DS_Store
+/workers/.deploy.secrets.json
+
+/workers/wrangler.production.toml
